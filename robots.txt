@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://withered-bar-4383.mohamed6.workers.dev/sitemap.xml
