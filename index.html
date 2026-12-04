@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>بطعم سعادة | حلويات تصنع الفرحة</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#">
+      <img src="assets/chef-avatar.jpg" alt="شيف بطعم سعادة" class="brand-avatar">
+      <span>بطعم <b>سعادة</b><small>كل قطعة.. حكاية سعادة</small></span>
+    </a>
+    <nav>
+      <a href="#home">الرئيسية</a>
+      <a href="#menu">قائمة الحلويات</a>
+      <a href="#offers">العروض</a>
+      <a href="#contact">تواصل معنا</a>
+    </nav>
+    <button class="cart-button" id="open-cart">🛒 السلة <span id="cart-count">0</span></button>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <span class="eyebrow">حلويات معمولة بحب 💗</span>
+        <h1>كل قطعة...<br><em>حكاية سعادة</em></h1>
+        <p>اختار حلاك المفضل، وسيب علينا نضيف ليومك طعم أحلى.</p>
+        <a class="primary-button" href="#menu">اكتشف الحلويات <span>←</span></a>
+      </div>
+      <div class="hero-art" aria-label="حلويات شهية">
+        <div class="cake-emoji">🍰</div>
+        <div class="floating f1">🍓</div><div class="floating f2">🧁</div>
+        <div class="hero-note">صُنع بكل حب<br><b>بطعم سعادة</b> ♡</div>
+      </div>
+    </section>
+
+    <section class="section" id="menu">
+      <div class="section-heading">
+        <span>اختار اللي بتحبه</span>
+        <h2>أقسام الحلويات</h2>
+        <p>حاجة حلوة لكل مزاج ومناسبة</p>
+      </div>
+      <div class="category-row">
+        <div class="category">🎂 <b>تورت وكيك</b></div>
+        <div class="category">🍩 <b>دونات</b></div>
+        <div class="category">🍫 <b>شوكولاتة</b></div>
+        <div class="category">🍓 <b>تشيز كيك</b></div>
+        <div class="category">🎁 <b>بوكسات هدايا</b></div>
+      </div>
+
+      <div class="section-heading products-title">
+        <span>اختياراتنا ليك</span>
+        <h2>الأكثر طلباً</h2>
+      </div>
+      <div class="products-grid" id="products"></div>
+    </section>
+
+    <section class="offer" id="offers">
+      <div><span class="eyebrow">فرحتك علينا</span><h2>الحلا أحلى لما نتشاركه 💕</h2>
+      <p>تابع عروضنا واختار بوكسك المفضل.</p></div>
+      <div class="offer-sticker">خصومات<br><b>قريباً</b> ✨</div>
+    </section>
+  </main>
+
+<footer id="contact" class="premium-footer">
+
+    <div class="footer-main">
+
+        <div class="footer-brand">
+            <h2>بطعم سعادة ♡</h2>
+            <p>حلويات تصنع لحظات حلوة.</p>
+            <span>كل قطعة.. حكاية سعادة</span>
+        </div>
+
+        <div class="footer-contact">
+            <h3>تواصل معنا</h3>
+
+            <a href="https://www.facebook.com/share/186BhcVb6n/"
+               target="_blank" rel="noopener noreferrer">
+                Facebook
+            </a>
+
+            <a href="https://wa.me/201140304469"
+               target="_blank" rel="noopener noreferrer">
+                WhatsApp
+            </a>
+
+            <a href="tel:+201140304469">
+                01140304469
+            </a>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+
+        <small>© 2026 بطعم سعادة — جميع الحقوق محفوظة</small>
+
+        <div class="developer-credit">
+            <span>Designed & Developed by</span>
+
+            <a href="https://www.instagram.com/mohamed___waled10/"
+               target="_blank" rel="noopener noreferrer">
+                Mohamed Waled
+                <span>Instagram</span>
+            </a>
+        </div>
+
+    </div>
+
+</footer>
+
+
+  <div class="cart-backdrop" id="cart-backdrop"></div>
+  <aside class="cart-panel" id="cart-panel" aria-label="سلة المشتريات">
+    <div class="cart-head"><h2>سلة المشتريات 🛍️</h2><button id="close-cart" aria-label="إغلاق">✕</button></div>
+    <div id="cart-items" class="cart-items"><p class="empty-cart">السلة لسه فاضية.. اختار حاجة حلوة 🍰</p></div>
+    <div class="cart-total"><span>الإجمالي</span><b id="cart-total">0 جنيه</b></div>
+    <div id="checkoutDetails" style="display: none;">
+    <h3>بيانات التوصيل</h3>
+
+    <input
+        type="text"
+        id="customerName"
+        placeholder="الاسم بالكامل"
+    >
+
+    <input
+        type="tel"
+        id="customerPhone"
+        placeholder="رقم التليفون"
+    >
+
+    <textarea
+        id="customerAddress"
+        placeholder="عنوان التوصيل بالتفصيل"
+        rows="3"
+    ></textarea>
+
+ <div class="cake-reference-upload">
+
+    <h3>صورة التورتة المطلوبة 🎂</h3>
+
+    <p>ارفع صورة للتصميم اللي نفسك فيه (اختياري)</p>
+
+    <input
+        type="file"
+        id="cakeReferenceImage"
+        accept="image/jpeg,image/png,image/webp"
+    >
+
+    <img
+        id="cakeImagePreview"
+        src=""
+        alt="معاينة صورة التورتة"
+        style="display: none; max-width: 100%; margin-top: 15px; border-radius: 12px;"
+    >
+
+    <button
+        type="button"
+        id="removeCakeImage"
+        style="display: none;"
+    >
+        حذف الصورة
+    </button>
+
+</div>
+
+<!-- Vodafone Cash Payment -->
+<div class="payment-upload-card">
+
+    <h3>الدفع عن طريق Vodafone Cash 📱</h3>
+
+    <p>حوّل إجمالي الطلب إلى رقم المحفظة التالي:</p>
+
+    
+<div class="wallet-number-box">
+
+    <span>رقم محفظة Vodafone Cash</span>
+
+    <div class="wallet-number-row">
+
+        <strong id="vodafoneWalletNumber">
+            01140938901
+        </strong>
+
+        <button
+            type="button"
+            id="copyVodafoneWallet"
+            class="wallet-copy-button">
+            نسخ الرقم
+        </button>
+
+    </div>
+
+</div>
+
+
+</div>
+
+<div class="payment-amount-box">
+
+    <span>المبلغ المطلوب تحويله</span>
+
+    <strong id="vodafonePaymentAmount">0 جنيه</strong>
+
+    <small>المبلغ يتحدث تلقائيًا حسب إجمالي السلة.</small>
+
+</div>
+
+
+    <p class="payment-note">
+        بعد التحويل، ارفع صورة إيصال العملية لتأكيد مراجعة طلبك.
+    </p>
+
+    <label for="paymentReceiptImage">
+        صورة إيصال التحويل
+    </label>
+
+    <input
+        type="file"
+        id="paymentReceiptImage"
+        accept="image/jpeg,image/png,image/webp"
+    >
+
+    <img
+        id="paymentReceiptPreview"
+        src=""
+        alt="معاينة إيصال التحويل"
+        style="display:none;max-width:100%;max-height:220px;margin-top:15px;border-radius:12px;"
+    >
+
+    <button
+        type="button"
+        id="removePaymentReceipt"
+        style="display:none;"
+    >
+        حذف الإيصال
+    </button>
+
+    <p class="payment-status-note">
+        حالة الدفع بعد إرسال الطلب: بانتظار مراجعة الدفع.
+    </p>
+
+</div>
+
+</div>
+    <button class="primary-button checkout" id="checkout">تأكيد الطلب</button>
+  <p class="cart-hint">
+    للاستفسارات:
+    <a href="https://wa.me/201140304469"
+       target="_blank"
+       rel="noopener noreferrer">
+        تواصل معنا على WhatsApp
+    </a>
+</p>
+
+ <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="script.js"></script>
+</body>
+</html>
