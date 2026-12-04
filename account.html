@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حساب العميل - بطعم سعادة</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main class="account-page">
+
+        <div class="account-card">
+
+            <img
+                src="assets/chef-avatar.jpg"
+                alt="شيف بطعم سعادة"
+                class="brand-avatar"
+            >
+
+            <h1>بطعم سعادة ♡</h1>
+            <p>سجل دخولك عشان تكمل طلبك</p>
+
+        <div class="account-tabs">
+
+    <button id="showLogin" type="button">
+        تسجيل الدخول
+    </button>
+
+    <button id="showSignup" type="button">
+        إنشاء حساب
+    </button>
+
+</div>
+
+<form id="loginForm">
+
+    <h2>أهلاً بعودتك ❤️</h2>
+
+    <input
+        type="email"
+        id="loginEmail"
+        placeholder="البريد الإلكتروني"
+        required
+    >
+
+    <input
+        type="password"
+        id="loginPassword"
+        placeholder="كلمة المرور"
+        required
+    >
+
+    <button type="submit">دخول</button>
+
+    <div class="google-divider">
+        <span>أو</span>
+    </div>
+
+    <button
+        type="button"
+        id="googleLoginButton"
+        class="google-login-button">
+
+        <span class="google-icon">G</span>
+        المتابعة باستخدام Google
+
+    </button>
+
+</form>
+
+<form id="signupForm" style="display: none;">
+
+    <h2>إنشاء حساب جديد</h2>
+
+    <input
+        type="text"
+        id="signupName"
+        placeholder="الاسم"
+        required
+    >
+
+    <input
+        type="email"
+        id="signupEmail"
+        placeholder="البريد الإلكتروني"
+        required
+    >
+
+    <input
+        type="password"
+        id="signupPassword"
+        placeholder="كلمة المرور"
+        minlength="6"
+        required
+    >
+
+    <button type="submit">إنشاء الحساب</button>
+
+</form>    
+
+            <p id="accountMessage"></p>
+         <section id="myOrders" style="display: none;">
+    <hr>
+    <h2>📦 طلباتي</h2>
+    <div id="ordersList">
+        جاري تحميل الطلبات...
+    </div>
+</section>   
+<div id="cakeAnimation" class="cake-animation">
+    <div class="cake">🎂</div>
+    <h2>أهلاً بيك في بطعم سعادة!</h2>
+    <p>حكاية سعادة بدأت ♡</p>
+</div>
+
+            <a href="index.html">الرجوع للصفحة الرئيسية</a>
+
+        </div>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="account.js"></script>
+
+</body>
+</html>
