@@ -103,6 +103,15 @@
         );
     }
 
+    function isTrackingPending() {
+        return new URLSearchParams(window.location.search).get("returnTo") === "tracking";
+    }
+
+    function redirectToTracking() {
+        const target = new URL("tracking.html", window.location.href);
+        window.location.replace(target.href);
+    }
+
     // الرجوع إلى الموقع لإكمال الطلب
     function redirectToCheckout() {
 
@@ -138,6 +147,11 @@
 
     // بعد نجاح تسجيل الدخول
     async function finishAuthentication() {
+
+        if (isTrackingPending()) {
+            redirectToTracking();
+            return;
+        }
 
         if (isCheckoutPending()) {
 
