@@ -50,6 +50,15 @@ const checkoutDetails = document.getElementById("checkoutDetails");
 const customerNameInput = document.getElementById("customerName");
 const customerPhoneInput = document.getElementById("customerPhone");
 const customerAddressInput = document.getElementById("customerAddress");
+const orderNotesInput = document.getElementById("orderNotes");
+const categoryFilters = document.getElementById("categoryFilters");
+let activeCategory = "all";
+
+if (customerPhoneInput) {
+    customerPhoneInput.addEventListener("input", function() {
+        this.value = this.value.replace(/[^0-9]/g, "").slice(0, 11);
+    });
+}
 
 const cakeReferenceInput = document.getElementById("cakeReferenceImage");
 const cakeImagePreview = document.getElementById("cakeImagePreview");
@@ -271,7 +280,16 @@ function renderProducts() {
 
     if (!productsEl) return;
 
-    productsEl.innerHTML = products.map(product => {
+    const visibleProducts = activeCategory === "all"
+        ? products
+        : products.filter(product => (product.category || "كيك وتورت") === activeCategory);
+
+    if (!visibleProducts.length) {
+        productsEl.innerHTML = '<p class="empty-cart category-empty">لا توجد منتجات في هذا القسم حاليًا.</p>';
+        return;
+    }
+
+    productsEl.innerHTML = visibleProducts.map(product => {
 
         const imageURL = safeImageURL(product.image);
 
@@ -299,7 +317,7 @@ function renderProducts() {
                 <div class="product-info">
 
                     <h3>${escapeHTML(product.name)}</h3>
-
+                    <span class="product-category-tag">${escapeHTML(product.category || "حلويات")}</span>
                     <p>${escapeHTML(product.desc)}</p>
 
                     <div class="product-bottom">
@@ -325,6 +343,19 @@ function renderProducts() {
         `;
 
     }).join("");
+}
+
+if (categoryFilters) {
+    categoryFilters.addEventListener("click", function(event) {
+        const button = event.target.closest("button[data-category]");
+        if (!button) return;
+
+        activeCategory = button.dataset.category || "all";
+        categoryFilters.querySelectorAll("[data-category]").forEach(item => {
+            item.classList.toggle("active", item === button);
+        });
+        renderProducts();
+    });
 }
 
 function addToCart(id) {
@@ -537,7 +568,8 @@ async function loadProducts() {
         desc: product.description,
         price: Number(product.price),
         emoji: "🍰",
-        image: product.image_url || ""
+        image: product.image_url || "",
+        category: product.category || "كيك وتورت"
     }));
 
     renderProducts();
@@ -741,6 +773,14 @@ if (checkoutButton) {
             return;
         }
 
+        if (!/^[0-9]{11}$/.test(phone)) {
+            alert("رقم التليفون لازم يكون 11 رقمًا بالضبط ومن غير حروف.");
+            customerPhoneInput?.focus();
+            return;
+        }
+
+        const orderNotes = orderNotesInput?.value.trim() || "";
+
         const cakeFile =
             cakeReferenceInput?.files?.[0] || null;
 
@@ -829,6 +869,7 @@ if (checkoutButton) {
                         customer_name: name,
                         phone: phone,
                         address: address,
+                        notes: orderNotes,
                         items: items,
                         total: total,
 
@@ -866,6 +907,9 @@ if (checkoutButton) {
 
             if (customerAddressInput) {
                 customerAddressInput.value = "";
+            }
+            if (orderNotesInput) {
+                orderNotesInput.value = "";
             }
 
             clearImageInput(
