@@ -422,6 +422,7 @@
                     <h3>${escapeHTML(product.Name)}</h3>
 
                     <p>${escapeHTML(product.description)}</p>
+                    <p>القسم: <strong>${escapeHTML(product.category || "غير محدد")}</strong></p>
 
                     <p>
                         السعر:
@@ -482,6 +483,7 @@
                 $("productDescription").value.trim();
 
             const price = Number($("productPrice").value);
+            const category = $("productCategory").value;
 
             const image = $("productImage").value.trim();
 
@@ -505,6 +507,7 @@
                         Name: name,
                         description: description,
                         price: price,
+                        category: category,
                         image_url: image
                     }]);
 
@@ -520,6 +523,7 @@
                 $("productName").value = "";
                 $("productDescription").value = "";
                 $("productPrice").value = "";
+                $("productCategory").value = "كيك وتورت";
                 $("productImage").value = "";
 
                 await loadAdminProducts();
@@ -601,6 +605,18 @@
 
         if (image === null) return;
 
+        const categoryOptions = ["كيك وتورت", "شوكولاتة", "كب كيك", "بسكويت", "دونات", "بوكسات هدايا"];
+        const category = prompt(
+            "القسم (كيك وتورت / شوكولاتة / كب كيك / بسكويت / دونات / بوكسات هدايا):",
+            product.category || "كيك وتورت"
+        );
+
+        if (category === null) return;
+        if (!categoryOptions.includes(category.trim())) {
+            alert("اختار قسمًا من الأقسام المحددة بالضبط.");
+            return;
+        }
+
         const price = Number(priceText);
 
         if (
@@ -619,6 +635,7 @@
                 Name: name.trim(),
                 description: description.trim(),
                 price: price,
+                category: category.trim(),
                 image_url: image.trim()
             })
             .eq("id", id);
