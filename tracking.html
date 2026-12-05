@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تابع طلبك | بطعم سعادة</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .tracking-wrap{max-width:900px;margin:55px auto;padding:0 18px;min-height:55vh}
+    .tracking-card{background:#fff;border:1px solid #ffd5e2;border-radius:24px;padding:28px;box-shadow:0 12px 35px #9d4e6512}
+    .tracking-card h1{color:var(--pink-dark);margin-top:0}
+    .tracking-order{border:1px solid #f5dce5;border-radius:16px;padding:18px;margin:14px 0;background:#fffafc}
+    .tracking-order header{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    .tracking-status{display:inline-block;background:var(--pale);color:var(--pink-dark);padding:6px 13px;border-radius:20px;font-weight:800}
+    .tracking-muted{color:var(--muted)}
+    .tracking-back{display:inline-block;margin:20px 0;color:var(--pink-dark);font-weight:800;text-decoration:none}
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html">بطعم سعادة ♡</a>
+    <nav><a href="index.html">الرئيسية</a><a href="index.html#menu">قائمة الحلويات</a><a href="tracking.html">تابع طلبك</a></nav>
+  </header>
+  <main class="tracking-wrap">
+    <section class="tracking-card">
+      <h1>تابع طلبك ♡</h1>
+      <p class="tracking-muted">هنا تقدر تشوف آخر حالة لطلباتك المسجلة بحسابك.</p>
+      <div id="trackingMessage">جاري تحميل طلباتك...</div>
+      <div id="trackingOrders"></div>
+      <a class="tracking-back" href="index.html">← العودة للمتجر</a>
+    </section>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="tracking.js"></script>
+</body>
+</html>
