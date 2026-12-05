@@ -16,6 +16,7 @@
       <a href="#home">الرئيسية</a>
       <a href="#menu">قائمة الحلويات</a>
       <a href="#offers">العروض</a>
+      <a href="tracking.html">تابع طلبك</a>
       <a href="#contact">تواصل معنا</a>
     </nav>
     <button class="cart-button" id="open-cart">🛒 السلة <span id="cart-count">0</span></button>
@@ -42,12 +43,14 @@
         <h2>أقسام الحلويات</h2>
         <p>حاجة حلوة لكل مزاج ومناسبة</p>
       </div>
-      <div class="category-row">
-        <div class="category">🎂 <b>تورت وكيك</b></div>
-        <div class="category">🍩 <b>دونات</b></div>
-        <div class="category">🍫 <b>شوكولاتة</b></div>
-        <div class="category">🍓 <b>تشيز كيك</b></div>
-        <div class="category">🎁 <b>بوكسات هدايا</b></div>
+      <div class="category-row" id="categoryFilters">
+        <button class="category active" type="button" data-category="all">🍰 <b>كل المنتجات</b></button>
+        <button class="category" type="button" data-category="كيك وتورت">🎂 <b>التورت والكيك</b></button>
+        <button class="category" type="button" data-category="شوكولاتة">🍫 <b>الشوكولاتة</b></button>
+        <button class="category" type="button" data-category="كب كيك">🧁 <b>الكب كيك</b></button>
+        <button class="category" type="button" data-category="بسكويت">🍪 <b>البسكويت</b></button>
+        <button class="category" type="button" data-category="دونات">🍩 <b>الدونات</b></button>
+        <button class="category" type="button" data-category="بوكسات هدايا">🎁 <b>بوكسات الهدايا</b></button>
       </div>
 
       <div class="section-heading products-title">
@@ -130,13 +133,25 @@
     <input
         type="tel"
         id="customerPhone"
-        placeholder="رقم التليفون"
+        placeholder="رقم التليفون (11 رقمًا)"
+        inputmode="numeric"
+        autocomplete="tel"
+        maxlength="11"
+        pattern="[0-9]{11}"
     >
 
     <textarea
         id="customerAddress"
         placeholder="عنوان التوصيل بالتفصيل"
         rows="3"
+    ></textarea>
+
+    <label for="orderNotes">ملاحظات على الطلب (اختياري)</label>
+    <textarea
+        id="orderNotes"
+        placeholder="أي تفاصيل إضافية تحب تقولها لنا..."
+        rows="3"
+        maxlength="500"
     ></textarea>
 
  <div class="cake-reference-upload">
